@@ -55,9 +55,7 @@ export default function Navbar({ search, setSearch }) {
             className="cursor-pointer text-gray-700" />
         </Link>
         <Link
-          to="/products/makeup"
-          className="hover:text-pink-500 transition"
-        >Makeup</Link>
+          to="/products"></Link>
       </div>
 
     </nav>
