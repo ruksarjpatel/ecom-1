@@ -67,6 +67,30 @@ const products = [
     category: "mobile",
     image: "https://happyaza.in/cdn/shop/files/ClearCasesfortheiPhone14ProMax_iphone14case.jpg?v=1728115253",
   },
+
+  // MAKEUP
+{
+  id: 10,
+  name: "Lipstick",
+  price: 499,
+  category: "makeup",
+  image: "https://via.placeholder.com/300x400",
+},
+{
+  id: 11,
+  name: "Foundation",
+  price: 899,
+  category: "makeup",
+  image: "https://via.placeholder.com/300x400",
+},
+{
+  id: 12,
+  name: "Eyeliner",
+  price: 299,
+  category: "makeup",
+  image: "https://via.placeholder.com/300x400",
+},
+
 ];
 
 export default products;

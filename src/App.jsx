@@ -3,6 +3,10 @@ import Login from "./pages/Login";
 import Products from "./pages/Products";
 import Cart from "./pages/Cart";
 import Wishlist from "./pages/Wishlist";
+import Checkout from "./pages/Checkout";
+import OrderSuccess from "./pages/OrderSuccess";
+
+
 
 // import Men from "./pages/Men";
 // import Women from "./pages/Women";
@@ -17,9 +21,11 @@ function App() {
       <Route path="/products/:category" element={<Products />} />
       <Route path="/cart" element={<Cart />} />
       <Route path="/wishlist" element={<Wishlist />} />
-
+      <Route path="/checkout" element={<Checkout />} />
+      <Route path="/order-success" element={<OrderSuccess />} />
     </Routes>
   );
+
 }
 
 export default App;

@@ -8,7 +8,7 @@ import { CartContext } from "../context/CartContext";
 
 export default function Products() {
   const { category: urlCategory } = useParams();
-  const { addToCart } = useContext(CartContext);
+  const { cart, addToCart } = useContext(CartContext);
 
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState(urlCategory || "all");
@@ -21,6 +21,7 @@ export default function Products() {
       setCategory("all");
     }
   }, [urlCategory]);
+
 
   const filteredProducts = productsData.filter((product) => {
     const matchesSearch = product.name
@@ -70,6 +71,14 @@ export default function Products() {
               }`}
           >
             Mobile
+          </button>
+
+          <button
+            onClick={() => setCategory("makeup")}
+            className={`px-4 py-2 rounded-full border ${category === "makeup" ? "bg-black text-white" : "bg-white"
+              }`}
+          >
+            Makeup
           </button>
         </div>
       </div>

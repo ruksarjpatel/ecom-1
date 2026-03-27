@@ -44,12 +44,20 @@ export default function Navbar({ search, setSearch }) {
         <span className="cursor-pointer hover:text-black text-gray-700">
           Login
         </span>
-        <Link to="/wishlist">
-          <Heart size={20} className="cursor-pointer text-gray-700" />
+        <Link
+          to="/wishlist">
+          <Heart size={20}
+            className="cursor-pointer text-gray-700" />
         </Link>
-        <Link to="/cart">
-          <ShoppingCart size={20} className="cursor-pointer text-gray-700" />
+        <Link
+          to="/cart">
+          <ShoppingCart size={20}
+            className="cursor-pointer text-gray-700" />
         </Link>
+        <Link
+          to="/products/makeup"
+          className="hover:text-pink-500 transition"
+        >Makeup</Link>
       </div>
 
     </nav>

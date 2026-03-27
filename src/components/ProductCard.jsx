@@ -4,12 +4,22 @@ import { WishlistContext } from "../context/WishlistContext";
 
 export default function ProductCard({ product }) {
 
-  const { addToCart } = useContext(CartContext);
-  const { addToWishlist } = useContext(WishlistContext);
+  const { cart, addToCart } = useContext(CartContext);
+  const { wishlist, addToWishlist, removeFromWishlist } = useContext(WishlistContext);
   // const { removeFromWishlist } = useContext(WishlistContext);
+  const isInCart = cart.some(item => item.id === product.id);
+  const isInWishlist = wishlist.some(item => item.id === product.id);
+
+  const toggleWishlist = () => {
+    if (isInWishlist) {
+      removeFromWishlist(product.id);
+    } else {
+      addToWishlist(product);
+    }
+  };
 
   return (
-    <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition duration-300">
+    <div className="bg-yellow-50 rounded-lg shadow-md overflow-hidden hover:shadow-lg transition duration-300">
 
       <img
         src={product.image}
@@ -23,18 +33,19 @@ export default function ProductCard({ product }) {
 
         <button
           onClick={() => addToCart(product)}
-          className="mt-4 w-full bg-black text-white py-2 rounded-md hover:bg-gray-800 transition rounded cursor-pointer"
+          className={`px-4 py-2 rounded cursor-pointer text-white ${isInCart ? "bg-gray-600" : "bg-black"
+            }`}
         >
-          Add to Cart
+          {isInCart ? "Remove from cart" : "Add to Cart"}
         </button>
 
         <button
-          onClick={() => addToWishlist(product)}
-          className="bg-purple-500 text-white px-3 py-2 rounded cursor-pointer"
+          onClick={toggleWishlist}
+          className="text-2xl"
         >
-          ❤ Wishlist
+          {isInWishlist ? "❤️" : "🤍"}
         </button>
-        
+
         {/* <button
           onClick={() => {
             addToCart(item);

@@ -9,6 +9,10 @@ export const CartProvider = ({ children }) => {
     return savedCart ? JSON.parse(savedCart) : [];
   });
 
+  const clearCart = () => {
+    setCart([]);
+  };
+
   useEffect(() => {
     localStorage.setItem("cart", JSON.stringify(cart));
   }, [cart]);
@@ -58,11 +62,12 @@ export const CartProvider = ({ children }) => {
   return (
     <CartContext.Provider
       value={{
-        cart,
-        addToCart,
-        increaseQty,
-        decreaseQty,
-        removeFromCart
+        cart, 
+        addToCart, 
+        increaseQty, 
+        decreaseQty, 
+        removeFromCart, 
+        clearCart
       }}
     >
       {children}
