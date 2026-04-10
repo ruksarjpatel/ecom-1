@@ -1,9 +1,12 @@
 import { useContext } from "react";
 import { CartContext } from "../context/CartContext";
 import { WishlistContext } from "../context/WishlistContext";
+import { useNavigate } from "react-router-dom";
+
 
 export default function ProductCard({ product }) {
 
+  const navigate = useNavigate();
   const { cart, addToCart } = useContext(CartContext);
   const { wishlist, addToWishlist, removeFromWishlist } = useContext(WishlistContext);
   // const { removeFromWishlist } = useContext(WishlistContext);
@@ -24,6 +27,8 @@ export default function ProductCard({ product }) {
       <img
         src={product.image}
         alt={product.name}
+        onClick={() => navigate(`/product/${product.id}`)}
+    
         className="w-full h-64 object-cover"
       />
 

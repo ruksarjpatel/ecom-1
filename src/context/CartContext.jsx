@@ -56,17 +56,17 @@ export const CartProvider = ({ children }) => {
   };
 
   const removeFromCart = (id) => {
-    setCart(cart.filter(item => item.id !== id));
+    setCart((prev) => prev.filter(item => item.id !== id));
   };
 
   return (
     <CartContext.Provider
       value={{
-        cart, 
-        addToCart, 
-        increaseQty, 
-        decreaseQty, 
-        removeFromCart, 
+        cart,
+        addToCart,
+        increaseQty,
+        decreaseQty,
+        removeFromCart,
         clearCart
       }}
     >
